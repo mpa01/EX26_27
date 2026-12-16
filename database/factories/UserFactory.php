@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use App\Models\Role;
 
 /**
  * @extends Factory<User>
@@ -24,12 +25,26 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $first_name = fake()->firstName();
+        $last_name = fake()->lastName();
+
+        // variable para definir con el role 'visitante'
+        $role_id = Role::where('name', 'visitant')->value('id');
+
+        // Quitar tildes y espacios para la validación del email
+        // Str sirve para "limpiar" un texto y así poder usarlo en emails
+        // dejando minusculas, quitando tildes, caracteres especiales y espacios
+        $nom      = Str::slug($first_name, '');
+        $llinatge = Str::slug($last_name, '');
+
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'first_name' => $first_name,
+            'last_name' => $last_name,
+            'email' => $nom . '.' . $llinatge . '.' . fake()->unique()->numberBetween(1, 9999) . '@abc.com',
+            'dni' => '99999999Z',
+            'phone' => fake()->numerify('6########'),
+            'password' => static::$password ??= Hash::make('12345678'),
+            'role_id' => $role_id
         ];
     }
 
