@@ -36,7 +36,7 @@ class UserController extends Controller
     public function show(User $user)
     {
         // Si no existeix, el binding ja retorna 404
-        $user->load('categories', 'role');
+        $user->load('categories', 'role', 'incidents');
 
         return (new UserResource($user))
             ->additional(['meta' => 'Usuari mostrat correctament']);
@@ -73,4 +73,15 @@ class UserController extends Controller
         return (new UserResource($user->load('role')))
             ->additional(['meta' => 'Usuari donat de baixa correctament (status = n)']);
     }
+
+    public function showByEmail(string $email)
+    {
+        $user = User::where('email', $email)->firstOrFail();
+        $user->load('categories', 'role', 'incidents');
+
+        return (new UserResource($user))
+            ->additional(['meta' => 'Usuari mostrat correctament']);
+    }
 }
+
+

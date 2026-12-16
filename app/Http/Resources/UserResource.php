@@ -24,7 +24,7 @@ class UserResource extends JsonResource
             // Només apareix si s'ha carregat la relació (with / load)
             'categories' => CategoryResource::collection($this->whenLoaded('categories')),
             // Dades de category_user quan l'usuari ve d'una categoria (null si no)
-            'pivot' => [
+            'incidents' => [
                 'description' => $this->pivot?->description,
                 'status' => $this->pivot?->status,
                 'priority' => $this->pivot?->priority,

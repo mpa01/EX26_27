@@ -12,17 +12,14 @@ use App\Http\Controllers\Api\CategoryController;
     Route::post('register', [RegisteredUserController::class, 'store']);
     Route::middleware('auth:sanctum')->post('/logout', [AuthenticatedSessionController::class, 'destroy']);
 
-    // Update y destroy ({user} = ID o email, via Route::bind a AppServiceProvider)
-    Route::put('/users/{user}', [UserController::class, 'update']);
-    Route::delete('/users/{user}', [UserController::class, 'destroy']);
-
-
-    // CRUD users: rutes separades per a cada tipus de cerca
+    // CRUD users: {user} = ID o email, via Route::bind('user') a AppServiceProvider
+    // (el nom del paràmetre {user} ha de coincidir amb 'User $user' del controlador)
     Route::prefix('users')->group(function () {
         Route::get('/', [UserController::class, 'index']);
         Route::post('/', [UserController::class, 'store']);
-        Route::get('/{id}', [UserController::class, 'show'])->whereNumber('id');   
-        Route::get('/{email}', [UserController::class, 'showByEmail']);
+        Route::get('/{user}', [UserController::class, 'show']);
+        Route::put('/{user}', [UserController::class, 'update']);
+        Route::delete('/{user}', [UserController::class, 'destroy']);
     });
     
     
