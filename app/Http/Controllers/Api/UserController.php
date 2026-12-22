@@ -36,7 +36,7 @@ class UserController extends Controller
     public function show(User $user)
     {
         // Si no existeix, el binding ja retorna 404
-        $user->load('categories', 'role', 'incidents');
+        $user->load('categories', 'role'); //, 'incidents');  // CORRECCIÓ: eliminado este join puesto que con 'categories' ya tienes los datos de la relacion M:N
 
         return (new UserResource($user))
             ->additional(['meta' => 'Usuari mostrat correctament']);
@@ -77,7 +77,7 @@ class UserController extends Controller
     public function showByEmail(string $email)
     {
         $user = User::where('email', $email)->firstOrFail();
-        $user->load('categories', 'role', 'incidents');
+        $user->load('categories', 'role'); //, 'incidents');
 
         return (new UserResource($user))
             ->additional(['meta' => 'Usuari mostrat correctament']);
